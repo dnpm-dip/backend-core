@@ -36,7 +36,7 @@ class JsonSerializationTests extends AnyFlatSpec
 
   "Tolerant YearMonth deserialization" must "have worked" in { 
 
-    import Patient.tolerantReadsYearMonth
+    import Patient.tolerantReadsBirthDate
 
     assert(Json.fromJson[YearMonth](JsString("2025-11")).isSuccess)
     assert(Json.fromJson[YearMonth](JsString("2025-11-13")).isSuccess)
@@ -83,8 +83,8 @@ class JsonSerializationTests extends AnyFlatSpec
 
     assert(jsResult.isSuccess)
 
-    // Ensure the dateOfDeath parsed from yyyy-MM was set to yyyy-MM-01
-    assert(jsResult.get.dateOfDeath.value == dateOfDeath.withDayOfMonth(1))
+    // Ensure the dateOfDeath parsed from yyyy-MM was set to yyyy-MM-End
+    assert(jsResult.get.dateOfDeath.value == YearMonth.from(dateOfDeath).atEndOfMonth)
 
   }
 
