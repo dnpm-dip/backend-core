@@ -80,23 +80,23 @@ object Patient
     Json.format[Insurance]
 
     
-  private[model] implicit val tolerantReadsYearMonth: Reads[YearMonth] =
+  private[model] implicit val tolerantReadsBirthDate: Reads[YearMonth] =
     de.dnpm.dip.util.json.readsYearMonth orElse Reads.of[LocalDate].map(YearMonth.from)
       
   import de.dnpm.dip.util.json.writesYearMonth
 
-  private[model] val tolerantReadsLocalDate =
-    Reads.of[LocalDate] orElse de.dnpm.dip.util.json.readsYearMonth.map(_.atDay(1))
 
+  private[model] val tolerantReadsLocalDate: Reads[LocalDate] =
+    Reads.of[LocalDate] orElse de.dnpm.dip.util.json.readsYearMonth.map(_.atEndOfMonth)
 
   implicit val reads: Reads[Patient] = {
 
     // Bring a tolerantReadsLocalDate into scope here for the Reads[Patient] derivation,
     // in order to be backwards compatible with Patient objects having only yyyy-MM dateOfDeath
-    implicit val readsLocalDate = tolerantReadsLocalDate
-      
+    implicit val readsDateOfDeath = tolerantReadsLocalDate
+
     Json.reads[Patient]
-  }
+  }  
 
   implicit val writes: OWrites[Patient] = {
 
