@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.4](https://github.com/dnpm-dip/backend-core/compare/v1.3.3...v1.3.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* Adapted Patient JSON deserialization to ensure dateOfDeath provided as yyyy-MM is parsed to Date at end of month ([#29](https://github.com/dnpm-dip/backend-core/issues/29)) ([71af2d3](https://github.com/dnpm-dip/backend-core/commit/71af2d3fdc1d6105a953968d947042e1a061ad30))
+
 ## [1.3.3](https://github.com/dnpm-dip/backend-core/compare/v1.3.2...v1.3.3) (2026-10-21)
 
 
